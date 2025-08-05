@@ -6,7 +6,6 @@ import warnings
 from dataclasses import dataclass
 import random
 
-# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
@@ -55,14 +54,10 @@ class StreamlinedQASystem:
         if not ans:
             return "Sorry, I couldn't find an answer."
 
-        # Capitalize first letter & ensure ending punctuation
         ans = ans[0].upper() + ans[1:]
         if not ans.endswith(('.', '!', '?')):
             ans += '.'
-
-        # Handle born/birth related questions for smooth phrasing
         if "born" in q or "birth" in q:
-            # If answer does not start with 'in' or similar, prepend 'born in'
             if not ans.lower().startswith(("in ", "on ", "at ")):
                 return f"She was born in {ans[0].lower() + ans[1:]}" if ans.endswith('.') else f"She was born in {ans[0].lower() + ans[1:]}."
             else:
@@ -170,3 +165,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
